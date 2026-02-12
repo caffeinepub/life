@@ -1,0 +1,19 @@
+{
+  "frontend/index.css": "Global styles with warm storybook-themed OKLCH color palette (amber/terracotta/olive) for both light and dark modes, custom typography using Georgia serif font, and scene-specific text styling.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with serif font family (Georgia), warm color tokens, custom shadows, and fade-in animation for scene transitions.",
+  "frontend/src/App.tsx": "Main application component that handles authentication flow, user profile setup, and renders the LifeGame component with background image and login gate.",
+  "frontend/src/components/LoginButton.tsx": "Reusable login/logout button component with loading states and proper query cache clearing on logout.",
+  "frontend/src/components/UserProfileSetup.tsx": "User profile setup form that prompts authenticated users to enter their name before accessing the game.",
+  "frontend/src/pages/LifeGame.tsx": "Main game page component that orchestrates character creation, occupation selection, gameplay scenes, character summary, decision history, and restart functionality with warm storybook layout.",
+  "frontend/src/components/game/CharacterCreationForm.tsx": "Character creation form with inputs for name, nationality (including Korea), hairstyle, and outfit color using shadcn Select components.",
+  "frontend/src/components/game/CharacterSummaryCard.tsx": "Sticky sidebar card displaying character profile information including name, nationality, hairstyle, outfit color, current life stage, and occupation when selected.",
+  "frontend/src/components/game/DecisionHistoryPanel.tsx": "Scrollable panel showing chronological list of player decisions with scene titles and chosen options.",
+  "frontend/src/components/game/OccupationSelector.tsx": "Radio group interface for selecting occupation based on nationality with salary information and descriptions, shown during Adult stage.",
+  "frontend/src/components/game/RestartPlaythroughDialog.tsx": "Confirmation dialog using AlertDialog component to warn users before restarting their life playthrough.",
+  "frontend/src/game/scenes.ts": "Scene catalog defining 12+ scenes across 4 life stages (Childhood, Teen, Adult, Senior) with branching logic based on decision history tags.",
+  "frontend/src/game/occupations.ts": "Client-side fallback occupation data for Korea (K-pop Idol, Mochi Maker) and other nationalities when backend returns empty results.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profiles, player state, character creation, decisions, stage advancement, and occupation selection.",
+  "frontend/src/hooks/useGameEngine.ts": "Game engine hook managing scene progression, decision processing, stage advancement, and restart functionality with local state coordination.",
+  "frontend/src/main.tsx": "Application entry point that sets up React Query, Internet Identity provider, and mounts the App component with correct relative CSS import path.",
+  "frontend/src/index.css": "Global styles with warm storybook-themed OKLCH color palette (amber/terracotta/olive) for both light and dark modes, custom typography using Georgia serif font, and scene-specific text styling."
+}

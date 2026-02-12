@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Game \"Life\" where the player lives a person's life through continuous scenes, customizes their character (including nationality), makes key decisions as they grow up, and selects occupations influenced by nationality.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Game logo wordmark reading \"Life\" in a warm, storybook style (life-logo.dim_512x512.png)\n- Soft illustrated background with subtle life timeline motifs (life-background.dim_1920x1080.png)\n- Set of 4 minimalist life-stage icons (Childhood, Teen, Adult, Senior) in a consistent style (life-stage-icons.dim_1024x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-core-game-loop-ui-for-a-game-titled-life-where-the-player-progresses-through-continuous-non-stop-scenes-no-separate-levels-always-seeing-the-current-life-stage-current-scene-text-and-2-4-decision-choices-that-advance-the-story-when-selected",
+      "title": "Create the core game loop UI for a game titled \"Life\" where the player progresses through continuous/non-stop scenes (no separate levels), always seeing the current life stage, current scene text, and 2–4 decision choices that advance the story when selected.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-character-creation-customization-flow-that-lets-the-player-create-a-character-profile-including-at-minimum-name-nationality-selection-and-at-least-2-additional-cosmetic-attributes-e-g-hairstyle-and-outfit-color-before-starting-the-first-scene",
+      "title": "Implement character creation/customization flow that lets the player create a character profile including at minimum: name, nationality selection, and at least 2 additional cosmetic attributes (e.g., hairstyle and outfit color) before starting the first scene.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-occupation-selection-system-that-appears-at-the-appropriate-life-stage-e-g-early-adult-and-presents-available-occupations-based-on-the-character-s-nationality-include-at-least-a-korea-nationality-set-that-contains-k-pop-idol-and-mochi-maker",
+      "title": "Implement an occupation selection system that appears at the appropriate life stage (e.g., early Adult) and presents available occupations based on the character's nationality (include at least a Korea nationality set that contains \"K-pop idol\" and \"Mochi maker\").",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-structured-life-stage-scene-system-with-decision-history-scenes-should-branch-based-on-prior-choices-and-the-player-can-view-a-simple-log-of-past-decisions-scene-title-chosen-option",
+      "title": "Add a structured life-stage scene system with decision history: scenes should branch based on prior choices, and the player can view a simple log of past decisions (scene title + chosen option).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-distinctive-visual-theme-for-the-entire-life-game-ui-colors-typography-layout-buttons-panels-and-use-it-consistently-across-character-creation-gameplay-occupation-selection-and-history-views-avoid-blue-purple-as-primary-colors",
+      "title": "Define and apply a coherent, distinctive visual theme for the entire \"Life\" game UI (colors, typography, layout, buttons, panels) and use it consistently across character creation, gameplay, occupation selection, and history views (avoid blue/purple as primary colors).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-for-the-game-brand-and-ui-decoration-and-render-them-in-the-ui-from-frontend-public-assets-generated-do-not-serve-images-from-the-backend",
+      "title": "Add generated static image assets for the game brand and UI decoration, and render them in the UI from frontend/public/assets/generated (do not serve images from the backend).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Implement continuous/non-stop life scenes for the player to experience a character's life progression.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add character creation/customization, including selecting nationality.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add decision-making choices throughout life stages as the character grows up.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement occupation selection system influenced by character nationality (e.g., Korean-specific careers like K-pop idol).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add backend game state persistence per authenticated user (Internet Identity) so a player can resume their current life at any time, including character profile, current stage/age, and decision history.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Life",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,133 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-core-game-loop-ui-for-a-game-titled-life-where-the-player-progresses-through-continuous-non-stop-scenes-no-separate-levels-always-seeing-the-current-life-stage-current-scene-text-and-2-4-decision-choices-that-advance-the-story-when-selected",
+      "featureTitle": "Create the core game loop UI for a game titled \"Life\" where the player progresses through continuous/non-stop scenes (no separate levels), always seeing the current life stage, current scene text, and 2–4 decision choices that advance the story when selected.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/game/RestartPlaythroughDialog.tsx",
+        "frontend/src/hooks/useGameEngine.ts",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/LifeGame.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-character-creation-customization-flow-that-lets-the-player-create-a-character-profile-including-at-minimum-name-nationality-selection-and-at-least-2-additional-cosmetic-attributes-e-g-hairstyle-and-outfit-color-before-starting-the-first-scene",
+      "featureTitle": "Implement character creation/customization flow that lets the player create a character profile including at minimum: name, nationality selection, and at least 2 additional cosmetic attributes (e.g., hairstyle and outfit color) before starting the first scene.",
+      "files": [
+        "frontend/src/components/game/CharacterCreationForm.tsx",
+        "frontend/src/components/game/CharacterSummaryCard.tsx",
+        "frontend/src/pages/LifeGame.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-occupation-selection-system-that-appears-at-the-appropriate-life-stage-e-g-early-adult-and-presents-available-occupations-based-on-the-character-s-nationality-include-at-least-a-korea-nationality-set-that-contains-k-pop-idol-and-mochi-maker",
+      "featureTitle": "Implement an occupation selection system that appears at the appropriate life stage (e.g., early Adult) and presents available occupations based on the character's nationality (include at least a Korea nationality set that contains \"K-pop idol\" and \"Mochi maker\").",
+      "files": [
+        "frontend/src/components/game/CharacterSummaryCard.tsx",
+        "frontend/src/components/game/OccupationSelector.tsx",
+        "frontend/src/game/occupations.ts",
+        "frontend/src/pages/LifeGame.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-structured-life-stage-scene-system-with-decision-history-scenes-should-branch-based-on-prior-choices-and-the-player-can-view-a-simple-log-of-past-decisions-scene-title-chosen-option",
+      "featureTitle": "Add a structured life-stage scene system with decision history: scenes should branch based on prior choices, and the player can view a simple log of past decisions (scene title + chosen option).",
+      "files": [
+        "frontend/src/components/game/DecisionHistoryPanel.tsx",
+        "frontend/src/game/scenes.ts",
+        "frontend/src/hooks/useGameEngine.ts",
+        "frontend/src/pages/LifeGame.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-apply-a-coherent-distinctive-visual-theme-for-the-entire-life-game-ui-colors-typography-layout-buttons-panels-and-use-it-consistently-across-character-creation-gameplay-occupation-selection-and-history-views-avoid-blue-purple-as-primary-colors",
+      "featureTitle": "Define and apply a coherent, distinctive visual theme for the entire \"Life\" game UI (colors, typography, layout, buttons, panels) and use it consistently across character creation, gameplay, occupation selection, and history views (avoid blue/purple as primary colors).",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/pages/LifeGame.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-image-assets-for-the-game-brand-and-ui-decoration-and-render-them-in-the-ui-from-frontend-public-assets-generated-do-not-serve-images-from-the-backend",
+      "featureTitle": "Add generated static image assets for the game brand and UI decoration, and render them in the UI from frontend/public/assets/generated (do not serve images from the backend).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

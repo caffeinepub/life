@@ -1,0 +1,168 @@
+{
+  "kind": "build_request",
+  "title": "Build 'Life' decision-based life simulation game with character creation, continuous scenes, and nationality-based occupations",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the core game loop UI for a game titled \"Life\" where the player progresses through continuous/non-stop scenes (no separate levels), always seeing the current life stage, current scene text, and 2–4 decision choices that advance the story when selected.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game called life where you live someones life,non stop scences... make decisions as they grow up"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app displays the game title \"Life\" and starts a new playthrough from a \"Character Creation\" entry point.",
+        "During gameplay, the UI shows: life stage (e.g., Childhood/Teen/Adult/Senior), age (or year), current scene narrative text, and multiple selectable choices.",
+        "Selecting a choice always advances to the next scene without requiring a page reload.",
+        "There is a visible control to restart a playthrough (confirming before clearing current progress)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement character creation/customization flow that lets the player create a character profile including at minimum: name, nationality selection, and at least 2 additional cosmetic attributes (e.g., hairstyle and outfit color) before starting the first scene.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "chracter customisation such as creating them,choosing important decisions and nationality"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Character creation screen includes inputs for name and nationality, plus at least two additional cosmetic fields.",
+        "The created character profile is shown in the gameplay UI (summary card).",
+        "The chosen nationality is stored with the playthrough state and used later to filter occupations (see REQ-4)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add backend game state persistence per authenticated user (Internet Identity) so a player can resume their current life at any time, including character profile, current stage/age, and decision history.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "where you live someones life... make decisions as they grow up"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Game state is stored per user principal in the single Motoko main actor and survives canister upgrades via stable storage.",
+        "Backend exposes methods to: create a new game, get current game state, apply a decision choice, and reset game.",
+        "If a user has an existing saved game, the frontend loads and resumes it automatically after login."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement an occupation selection system that appears at the appropriate life stage (e.g., early Adult) and presents available occupations based on the character's nationality (include at least a Korea nationality set that contains \"K-pop idol\" and \"Mochi maker\").",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "choose occupation(according to their nationality)example- korean occupations-kpop idol or mochi marker"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When the playthrough reaches the occupation selection moment, the UI displays a list of occupations filtered by nationality.",
+        "For nationality \"Korean\" (or \"Korea\"), the occupation list includes \"K-pop idol\" and \"Mochi maker\" exactly as selectable options.",
+        "The selected occupation is saved in the player state and displayed in the character summary thereafter.",
+        "If the nationality has no configured occupations, the UI shows a clear fallback message and offers a small default set of generic occupations."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a structured life-stage scene system with decision history: scenes should branch based on prior choices, and the player can view a simple log of past decisions (scene title + chosen option).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "choosing important decisions... make decisions as they grow up"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 4 life stages exist and are reachable in order (e.g., Childhood → Teen → Adult → Senior).",
+        "Decisions made in earlier stages affect later scenes (at minimum: one branch condition that changes a later scene or available choices).",
+        "A \"Decision History\" panel displays a chronological list of decisions taken so far.",
+        "Decision history is persisted and restored on reload/resume."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Define and apply a coherent, distinctive visual theme for the entire \"Life\" game UI (colors, typography, layout, buttons, panels) and use it consistently across character creation, gameplay, occupation selection, and history views (avoid blue/purple as primary colors).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game called life"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent theme is applied across all screens (same typographic scale, consistent button styles, consistent panel styling).",
+        "Primary colors are not blue or purple.",
+        "Layout is readable and game-focused (scene area, choice area, and character summary are visually distinct)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add generated static image assets for the game brand and UI decoration, and render them in the UI from frontend/public/assets/generated (do not serve images from the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game called life"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The generated images are present under frontend/public/assets/generated and are used in the UI (e.g., title/header and background accent).",
+        "No backend endpoints are used to fetch or generate images at runtime."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo).",
+    "Do not modify files under frontend/src/components/ui or the immutable hook/entry paths listed in system constraints; compose them from new components instead.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "3D gameplay, Three.js scenes, or real-time animation engine.",
+    "Multiplayer or real-time interactions (no WebSockets/chat).",
+    "External databases or third-party auth providers besides Internet Identity.",
+    "Extensive nationality coverage; start with a small set including a Korean example and a generic fallback."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Game logo wordmark reading \"Life\" in a warm, storybook style (life-logo.dim_512x512.png)",
+      "Soft illustrated background with subtle life timeline motifs (life-background.dim_1920x1080.png)",
+      "Set of 4 minimalist life-stage icons (Childhood, Teen, Adult, Senior) in a consistent style (life-stage-icons.dim_1024x256.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Build a decision-based life simulation game with character creation, continuous scenes, and nationality-based occupations on the Internet Computer."
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for all user-facing text."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

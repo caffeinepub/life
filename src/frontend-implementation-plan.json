@@ -1,0 +1,205 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "\"Life\" (2D game) – decision-based life simulation UI with character creation, scenes, occupations, and themed visuals",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Core continuous-scene game loop UI showing stage/age, scene text, 2–4 choices, and restart control without reloads.",
+      "acceptanceCriteria": [
+        "The app displays the game title \"Life\" and starts a new playthrough from a \"Character Creation\" entry point.",
+        "During gameplay, the UI shows: life stage (e.g., Childhood/Teen/Adult/Senior), age (or year), current scene narrative text, and multiple selectable choices.",
+        "Selecting a choice always advances to the next scene without requiring a page reload.",
+        "There is a visible control to restart a playthrough (confirming before clearing current progress)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main \"Life\" app shell that renders the title header, login gate, and the single in-app game view (no page reloads). Use shadcn-ui layout primitives (e.g., Card/Separator) for consistent panels. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/LifeGame.tsx",
+          "operation": "create",
+          "description": "Implement the continuous scene gameplay UI: stage + age/year header, narrative panel, 2–4 choice buttons that advance local scene state and call backend capabilities to record the decision (via existing actor methods). Include a restart button that opens a confirmation dialog (shadcn-ui AlertDialog). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/game/RestartPlaythroughDialog.tsx",
+          "operation": "create",
+          "description": "Add a confirm-before-reset dialog used by the restart control (use shadcn-ui AlertDialog). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGameEngine.ts",
+          "operation": "create",
+          "description": "Create a game-engine hook that owns current scene selection, computes next scene based on stage/history, and exposes actions (chooseOption, restart) used by LifeGame. Keep transitions in-memory and synchronize decision history/state using backend calls through useActor()."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Wire the new App component and fix global stylesheet import so the app renders reliably (update the CSS import to the correct existing path, and ensure App is the default export being mounted)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Character creation/customization flow (name, nationality, and 2+ cosmetics) before starting gameplay, and show the character summary during play.",
+      "acceptanceCriteria": [
+        "Character creation screen includes inputs for name and nationality, plus at least two additional cosmetic fields.",
+        "The created character profile is shown in the gameplay UI (summary card).",
+        "The chosen nationality is stored with the playthrough state and used later to filter occupations (see REQ-4)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/CharacterCreationForm.tsx",
+          "operation": "create",
+          "description": "Create a character creation form with inputs for name, nationality, hairstyle, and outfit color, then start the game by saving the profile via the backend capability (createCharacterProfile) and initializing the local game engine. Use shadcn-ui Form/Input/Select/Button components for accessible inputs. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/game/CharacterSummaryCard.tsx",
+          "operation": "create",
+          "description": "Create a character summary card showing name, nationality, hairstyle, outfit color, current stage, and occupation (when present). Use shadcn-ui Card/Badge for a consistent summary UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/LifeGame.tsx",
+          "operation": "modify",
+          "description": "Wire the CharacterCreationForm as the required entry point when no character profile exists, and show the CharacterSummaryCard persistently during gameplay once created."
+        },
+        {
+          "path": "frontend/src/hooks/usePlayerState.ts",
+          "operation": "create",
+          "description": "Add a React Query hook that loads/resumes the player's saved state from the backend capability (getPlayerState) after authentication, and exposes helpers to refresh state after character creation and decisions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Occupation selection moment (e.g., early Adult) with nationality-filtered occupations, Korea set including exact options, saved and displayed with fallback.",
+      "acceptanceCriteria": [
+        "When the playthrough reaches the occupation selection moment, the UI displays a list of occupations filtered by nationality.",
+        "For nationality \"Korean\" (or \"Korea\"), the occupation list includes \"K-pop idol\" and \"Mochi maker\" exactly as selectable options.",
+        "The selected occupation is saved in the player state and displayed in the character summary thereafter.",
+        "If the nationality has no configured occupations, the UI shows a clear fallback message and offers a small default set of generic occupations."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/OccupationSelector.tsx",
+          "operation": "create",
+          "description": "Implement an occupation selection panel shown at the Adult-stage occupation moment. Filter available occupations by character nationality and ensure the Korean/Korea set includes exact labels \"K-pop idol\" and \"Mochi maker\". On selection, call the backend capability (selectOccupation) and refresh player state. Use shadcn-ui RadioGroup/Button/Card for selection UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/occupations.ts",
+          "operation": "create",
+          "description": "Define a small client-side nationality-to-occupations mapping and a generic fallback set used when backend returns no configured options for a nationality (must include the Korean example with exact names)."
+        },
+        {
+          "path": "frontend/src/hooks/useOccupations.ts",
+          "operation": "create",
+          "description": "Create a hook to retrieve occupations from the backend capability (getAvailableOccupations) and apply additional UI-side filtering/fallback using the character nationality."
+        },
+        {
+          "path": "frontend/src/pages/LifeGame.tsx",
+          "operation": "modify",
+          "description": "Wire occupation selection into the continuous flow: when stage indicates the occupation moment and no occupation is set, render OccupationSelector inline instead of normal scene choices."
+        },
+        {
+          "path": "frontend/src/components/game/CharacterSummaryCard.tsx",
+          "operation": "modify",
+          "description": "Display the selected occupation persistently after selection."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Structured life-stage scene system with branching based on prior decisions and a persisted decision history log.",
+      "acceptanceCriteria": [
+        "At least 4 life stages exist and are reachable in order (e.g., Childhood → Teen → Adult → Senior).",
+        "Decisions made in earlier stages affect later scenes (at minimum: one branch condition that changes a later scene or available choices).",
+        "A \"Decision History\" panel displays a chronological list of decisions taken so far.",
+        "Decision history is persisted and restored on reload/resume."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/game/scenes.ts",
+          "operation": "create",
+          "description": "Define the scene catalog for 4 life stages (Childhood/Teen/Adult/Senior) with 2–4 choices per scene and at least one explicit branch condition based on earlier decision history (e.g., a Teen scene changes if a Childhood choice was \"Study hard\")."
+        },
+        {
+          "path": "frontend/src/components/game/DecisionHistoryPanel.tsx",
+          "operation": "create",
+          "description": "Create a decision history panel listing decisions chronologically (scene title + chosen option). Use shadcn-ui ScrollArea and Separator for readable history layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useDecisionHistory.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that loads persisted decision history via the backend capability (getDecisionHistory) and provides a mutation to append decisions (addDecision), then refreshes cached state."
+        },
+        {
+          "path": "frontend/src/hooks/useGameEngine.ts",
+          "operation": "modify",
+          "description": "Integrate branching logic driven by persisted decision history (from useDecisionHistory/usePlayerState), ensure stage progression Childhood → Teen → Adult → Senior, and ensure resume restores the correct stage/scene context."
+        },
+        {
+          "path": "frontend/src/pages/LifeGame.tsx",
+          "operation": "modify",
+          "description": "Render the DecisionHistoryPanel alongside the scene/choices area and keep it in sync on each choice selection and on resume."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a cohesive, distinctive visual theme across the entire UI (avoid blue/purple primary), with clear layout separation for scene, choices, and summary.",
+      "acceptanceCriteria": [
+        "A consistent theme is applied across all screens (same typographic scale, consistent button styles, consistent panel styling).",
+        "Primary colors are not blue or purple.",
+        "Layout is readable and game-focused (scene area, choice area, and character summary are visually distinct)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Adjust theme CSS variables to a warm, storybook palette (e.g., amber/terracotta/olive neutrals) ensuring primary is not blue or purple; define consistent base typography and panel backgrounds for the game layout."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens (if needed) to support the warm palette and consistent spacing/typography utilities used across Character Creation, Gameplay, Occupation Selection, and History panels."
+        },
+        {
+          "path": "frontend/src/pages/LifeGame.tsx",
+          "operation": "modify",
+          "description": "Apply the themed layout: distinct columns/regions for (1) character summary, (2) main scene text, (3) choice buttons, and (4) decision history, using consistent panel styling via shadcn-ui Card components. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add and render generated static image assets from frontend/public/assets/generated for brand and UI decoration (no backend image fetching).",
+      "acceptanceCriteria": [
+        "The generated images are present under frontend/public/assets/generated and are used in the UI (e.g., title/header and background accent).",
+        "No backend endpoints are used to fetch or generate images at runtime."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/life-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static brand image asset: Game logo wordmark reading \"Life\" in a warm, storybook style."
+        },
+        {
+          "path": "frontend/public/assets/generated/life-background.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated static decorative background image asset: Soft illustrated background with subtle life timeline motifs."
+        },
+        {
+          "path": "frontend/public/assets/generated/life-stage-icons.dim_1024x256.png",
+          "operation": "create",
+          "description": "Add the generated static icon strip image asset: Set of 4 minimalist life-stage icons (Childhood, Teen, Adult, Senior) in a consistent style."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render the generated images in the UI from static assets: show frontend/public/assets/generated/life-logo.dim_512x512.png in the header, use frontend/public/assets/generated/life-background.dim_1920x1080.png as a subtle decorative background layer, and display frontend/public/assets/generated/life-stage-icons.dim_1024x256.png near the current stage indicator. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

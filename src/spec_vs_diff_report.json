@@ -1,0 +1,118 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T22:56:44.726Z",
+  "summary": "Core frontend scaffolding for the 'Life' game UI is present (login screen w/ generated images, character creation form, gameplay page structure, decision history panel, occupation selector, warm theme). Backend includes some per-user state and occupations, but several key requirements are either missing or only partially implemented based on the diff summary (notably age/year display, upgrade-stable persistence, proper reset, and occupation fallback behavior/casing). Also, additional unrequested user-profile/admin access-control functionality was introduced.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Gameplay UI must show life stage and age/year along with scene narrative text and choices.",
+      "reason": "PlayerStateView and UI show currentStage and scene text/choices, but there is no age/year field in the backend state view or visible UI evidence for age/year.",
+      "evidence": [
+        "backend/main.mo (PlayerStateView has characterProfile/currentStage/decisionHistory/occupation only)",
+        "frontend/src/components/game/CharacterSummaryCard.tsx (shows name, currentStage, nationality, hairstyle, outfit, occupation)",
+        "frontend/src/hooks/useGameEngine.ts (scene selection uses currentStage + history; no age)"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Restart playthrough must clear current progress via a visible control with confirmation, without relying on a page reload.",
+      "reason": "A confirmation dialog component exists, but the game engine restart implementation only reloads the page and notes it would require a backend reset method.",
+      "evidence": [
+        "frontend/src/components/game/RestartPlaythroughDialog.tsx",
+        "frontend/src/hooks/useGameEngine.ts (restart() uses window.location.reload() and comments that backend reset is required)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Game state persistence per authenticated user must survive canister upgrades via stable storage.",
+      "reason": "The backend shows in-memory Maps for states/userProfiles, but no stable variables or preupgrade/postupgrade handling is visible in the provided diff excerpt.",
+      "evidence": [
+        "backend/main.mo (uses Map.empty<Principal, PlayerState>(); no stable storage shown in excerpt)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Backend must expose methods to: create a new game, get current game state, apply a decision choice, and reset game.",
+      "reason": "Diff shows createCharacterProfile() and getPlayerState(), but reset/create-new-game are not evidenced; decision application methods are referenced by the frontend (addDecision/advanceStage/selectOccupation/getAvailableOccupations) but not shown in the truncated backend excerpt, so implementation cannot be confirmed.",
+      "evidence": [
+        "backend/main.mo (excerpt shows createCharacterProfile, getPlayerState only; rest truncated)",
+        "frontend/src/hooks/useQueries.ts (calls actor.addDecision, actor.advanceStage, actor.getAvailableOccupations, actor.selectOccupation)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "For nationality \"Korean\" (or \"Korea\"), the occupation list must include \"K-pop idol\" and \"Mochi maker\" exactly as selectable options.",
+      "reason": "Backend and frontend fallback occupations use the names \"K-pop Idol\" and \"Mochi Maker\" (capitalization differs from the required exact strings).",
+      "evidence": [
+        "backend/main.mo (koreaKpopIdol.name = \"K-pop Idol\"; koreaMochiMaker.name = \"Mochi Maker\")",
+        "frontend/src/game/occupations.ts (fallback Korea occupations names \"K-pop Idol\" and \"Mochi Maker\")"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "If nationality has no configured occupations, UI must show a clear fallback message and offer a small default set of generic occupations.",
+      "reason": "OccupationSelector shows a message stating no occupations are available and suggests contacting support/trying a different nationality; it does not offer generic fallback occupations in the UI. Although a client-side default set exists, it is not wired into the selector based on the provided diff.",
+      "evidence": [
+        "frontend/src/components/game/OccupationSelector.tsx (shows 'No occupations...' message; no rendering of default generic list)",
+        "frontend/src/game/occupations.ts (defines FALLBACK_OCCUPATIONS/default but no usage shown)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile setup flow (separate from character creation) with name/email fields stored on the backend.",
+      "reason": "BuildRequest requires character creation for the game character, not a separate per-user profile system.",
+      "evidence": [
+        "backend/main.mo (UserProfile type and get/save profile methods)",
+        "frontend/src/components/UserProfileSetup.tsx",
+        "frontend/src/App.tsx (routes to UserProfileSetup when user profile is null)",
+        "frontend/src/hooks/useQueries.ts (useGetCallerUserProfile/useSaveCallerUserProfile)"
+      ]
+    },
+    {
+      "description": "Admin/authorization system initialization via secret URL parameter and access-control mixins.",
+      "reason": "BuildRequest mentions Internet Identity authentication but does not request admin-token initialization, role-based access control, or secret URL parameter handling.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts (calls actor._initializeAccessControlWithSecret(adminToken) from caffeineAdminToken URL param)",
+        "backend/main.mo (imports MixinAuthorization/AccessControl; permission checks in methods)",
+        "frontend/src/utils/urlParams.ts (URL/session param utilities used for secret handling)"
+      ]
+    },
+    {
+      "description": "Expanded nationality list beyond the small starter set.",
+      "reason": "BuildRequest asks for a small set including a Korean example and a generic fallback; the character creation form includes multiple additional nationalities (USA, Japan, UK, France, Germany).",
+      "evidence": [
+        "frontend/src/components/game/CharacterCreationForm.tsx (NATIONALITIES includes Korea, USA, Japan, UK, France, Germany)"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/UserProfileSetup.tsx",
+    "frontend/src/components/game/CharacterCreationForm.tsx",
+    "frontend/src/components/game/CharacterSummaryCard.tsx",
+    "frontend/src/components/game/DecisionHistoryPanel.tsx",
+    "frontend/src/components/game/OccupationSelector.tsx",
+    "frontend/src/components/game/RestartPlaythroughDialog.tsx",
+    "frontend/src/game/occupations.ts",
+    "frontend/src/game/scenes.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useGameEngine.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/LifeGame.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

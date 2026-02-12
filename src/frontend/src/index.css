@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        /* Warm storybook palette - amber/terracotta/olive */
+        --background: 0.98 0.015 45;
+        --foreground: 0.25 0.04 35;
+        --card: 0.99 0.01 50;
+        --card-foreground: 0.25 0.04 35;
+        --popover: 0.99 0.01 50;
+        --popover-foreground: 0.25 0.04 35;
+        --primary: 0.55 0.15 35;
+        --primary-foreground: 0.98 0.01 50;
+        --secondary: 0.88 0.08 45;
+        --secondary-foreground: 0.30 0.05 35;
+        --muted: 0.92 0.05 45;
+        --muted-foreground: 0.50 0.06 35;
+        --accent: 0.75 0.12 65;
+        --accent-foreground: 0.25 0.04 35;
+        --destructive: 0.55 0.20 15;
+        --destructive-foreground: 0.98 0.01 50;
+        --border: 0.88 0.05 45;
+        --input: 0.88 0.05 45;
+        --ring: 0.55 0.15 35;
+        --chart-1: 0.65 0.15 35;
+        --chart-2: 0.70 0.12 65;
+        --chart-3: 0.60 0.10 120;
+        --chart-4: 0.75 0.14 25;
+        --chart-5: 0.68 0.11 85;
+    }
+
+    .dark {
+        --background: 0.20 0.03 35;
+        --foreground: 0.95 0.01 50;
+        --card: 0.25 0.04 35;
+        --card-foreground: 0.95 0.01 50;
+        --popover: 0.22 0.03 35;
+        --popover-foreground: 0.95 0.01 50;
+        --primary: 0.75 0.12 45;
+        --primary-foreground: 0.20 0.03 35;
+        --secondary: 0.30 0.05 35;
+        --secondary-foreground: 0.95 0.01 50;
+        --muted: 0.30 0.05 35;
+        --muted-foreground: 0.65 0.08 45;
+        --accent: 0.45 0.10 55;
+        --accent-foreground: 0.95 0.01 50;
+        --destructive: 0.50 0.18 15;
+        --destructive-foreground: 0.95 0.01 50;
+        --border: 0.35 0.05 35;
+        --input: 0.35 0.05 35;
+        --ring: 0.65 0.10 45;
+        --chart-1: 0.60 0.12 35;
+        --chart-2: 0.65 0.10 65;
+        --chart-3: 0.55 0.08 120;
+        --chart-4: 0.70 0.12 25;
+        --chart-5: 0.63 0.09 85;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
+    }
+}
+
+@layer components {
+    .storybook-title {
+        font-family: 'Georgia', 'Palatino', serif;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+    
+    .scene-text {
+        font-family: 'Georgia', 'Palatino', serif;
+        line-height: 1.8;
+        font-size: 1.05rem;
+    }
+}
